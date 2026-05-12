@@ -1,0 +1,46 @@
+const caixaPrincipal = document.querySelector(".caixa-principal");
+const textoPrincipal = document.querySelector("#texto-principal");
+const caixaAlternativas = document.querySelector("#alternativas");
+
+// O Roteiro da Aventura
+const etapas = [
+    {
+        texto: "Você encontra uma oficina abandonada. O que você faz?",
+        alternativas: [
+            { texto: "Procurar ferramentas", proximo: 1 },
+            { texto: "Tentar ligar o gerador", proximo: 2 }
+        ]
+    },
+    {
+        texto: "Você achou uma chave inglesa de ouro! Agora você é o mestre da mecânica.",
+        alternativas: [{ texto: "Recomeçar", proximo: 0 }]
+    },
+    {
+        texto: "O gerador explodiu! Melhor sair correndo.",
+        alternativas: [{ texto: "Recomeçar", proximo: 0 }]
+    }
+];
+
+let atual = 0;
+
+function mostraEtapa() {
+    const etapaAtual = etapas[atual];
+    textoPrincipal.textContent = etapaAtual.texto;
+    caixaAlternativas.textContent = ""; // Limpa os botões anteriores
+
+    // Usando forEach para criar os botões dinamicamente
+    etapaAtual.alternativas.forEach(alternativa => {
+        const botao = document.createElement("button");
+        botao.textContent = alternativa.texto;
+        
+        // Adicionando o escutador de eventos
+        botao.addEventListener("click", () => {
+            atual = alternativa.proximo;
+            mostraEtapa();
+        });
+
+        caixaAlternativas.appendChild(botao);
+    });
+}
+
+mostraEtapa();
